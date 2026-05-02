@@ -3,19 +3,37 @@
 venv/
 env/
 
-# Dados
-data/
-*.csv
-*.xlsx
-*.txt
+# Dados brutos (grandes demais para git)
+data/raw/
+data/cache/
+data/processed/
+*.parquet
+
+# Dados legados (manter para compatibilidade local)
+data/data_*.txt
 
 # Python cache
 __pycache__/
 *.pyc
+*.pyo
 
 # Jupyter Notebooks checkpoints
 .ipynb_checkpoints/
 */.ipynb_checkpoints/
 
-# VS Code settings
+# VS Code / IDE
 .vscode/
+.idea/
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output gerado
+output/figures/*
+output/reports/*
+!output/figures/.gitkeep
+!output/reports/.gitkeep

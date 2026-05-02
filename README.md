@@ -1,32 +1,111 @@
-# Impacto de Mutações Genéticas na Sobrevida de Pacientes (TCGA)
+# 🧬 Impacto de Mutações Genéticas na Sobrevida de Pacientes Oncológicos
+
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://python.org)
+[![Dash](https://img.shields.io/badge/Dash-Plotly-119DFF?logo=plotly&logoColor=white)](https://dash.plotly.com)
+[![TCGA](https://img.shields.io/badge/Data-TCGA%20PanCancer-green)](https://www.cbioportal.org)
 
 ## 📌 Visão Geral
-Este projeto investiga a relação entre mutações genéticas somáticas e a sobrevida global de pacientes diagnosticados com carcinoma invasivo de mama. Utilizando dados do **The Cancer Genome Atlas (TCGA) – PanCancer Atlas**, o objetivo é identificar se mutações em genes *driver* específicos impactam estatisticamente o prognóstico dos pacientes.
 
-## 🎯 Objetivos
-- Analisar dados clínicos e genômicos do TCGA.
-- Aplicar técnicas de Análise de Sobrevida (Kaplan-Meier, Cox Proportional Hazards).
-- Avaliar a significância estatística da presença de mutações na sobrevida global.
+Plataforma de análise de sobrevida que investiga a relação entre **mutações genéticas somáticas** e o prognóstico de pacientes com câncer, utilizando dados do **The Cancer Genome Atlas (TCGA) — PanCancer Atlas**.
 
-## 🛠️ Tecnologias Utilizadas
-- **Python 3**
-- **Pandas & NumPy:** Manipulação e limpeza de dados.
-- **Lifelines:** Biblioteca especializada em análise de sobrevida.
-- **Matplotlib & Seaborn:** Visualização de dados.
+O projeto inclui um **dashboard interativo** com storytelling visual, cobrindo análise de sobrevida (Kaplan-Meier, Cox PH), perfil genômico, demografia clínica e modelos preditivos de risco.
 
-## 📊 Metodologia
-1. **Coleta de Dados:** Extração de dados clínicos e de mutações do TCGA.
-2. **Pré-processamento:** Tratamento de valores nulos, censura de dados e categorização de variáveis.
-3. **Análise Exploratória (EDA):** Distribuição demográfica e frequência de mutações.
-4. **Modelagem de Sobrevida:**
-   - Curvas de Kaplan-Meier para comparar grupos (Mutado vs. Selvagem).
-   - Teste Log-Rank para validação estatística.
+### ✨ Destaques
 
-## 📈 Resultados Chaves
+- 🌐 **Extração via API** — Dados do cBioPortal via `pybioportal` (escalável para qualquer câncer)
+- 📊 **Dashboard Interativo** — 5 páginas com gráficos Plotly, filtros dinâmicos e dark mode premium
+- 🧪 **Pipeline Modular** — Arquitetura em camadas (extração → processamento → análise → visualização)
+- 📈 **Análise Estatística Completa** — KM, Log-Rank, Cox, Random Forest, correlações multi-método
+- 🧬 **Multi-Câncer** — Trocar o tipo de câncer requer apenas uma variável de ambiente
 
-> Exemplo: A análise indicou que mutações no gene TP53 apresentam uma correlação significativa com a redução da sobrevida em pacientes acima de 50 anos.
+## 🛠️ Tecnologias
+
+| Camada | Tecnologia |
+|:---|:---|
+| **Linguagem** | Python 3.10+ |
+| **Dashboard** | Dash + Plotly + Bootstrap |
+| **Extração** | pybioportal (API cBioPortal) |
+| **Análise** | lifelines, scipy, statsmodels, scikit-learn |
+| **Dados** | pandas, numpy, pyarrow |
+
+## 📁 Estrutura do Projeto
+
+```
+├── config/          # Configurações centralizadas
+├── src/
+│   ├── extraction/  # Extração de dados (API / local)
+│   ├── processing/  # Limpeza e transformação
+│   ├── analysis/    # Análises estatísticas
+│   ├── visualization/ # Gráficos Plotly
+│   └── utils/       # Logger, validadores
+├── dashboard/       # App Dash multi-página
+├── pipeline/        # Orquestração do pipeline
+├── tests/           # Testes unitários
+├── data/            # Dados (brutos, processados, cache)
+├── main.py          # Entrypoint CLI
+└── Makefile         # Comandos de conveniência
+```
 
 ## 🚀 Como Executar
-1. Clone este repositório:
-   ```bash
-   git clone (https://github.com/iago7almeida/analise-sobrevida-tcga)
+
+### 1. Setup
+
+```bash
+git clone https://github.com/iago7almeida/analise-sobrevida-tcga
+cd analise-sobrevida-tcga
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 2. Processar Dados
+
+```bash
+# Processa dados (usa API ou arquivos locais como fallback)
+python main.py --process
+```
+
+### 3. Dashboard
+
+```bash
+# Inicia dashboard interativo em http://localhost:8050
+python main.py --dashboard
+```
+
+### Ou com Make
+
+```bash
+make setup      # Instalar dependências
+make process    # Pipeline de dados
+make dashboard  # Iniciar dashboard
+make all        # Tudo junto
+make test       # Rodar testes
+```
+
+## 📊 Análises Disponíveis
+
+| Análise | Descrição |
+|:---|:---|
+| **Kaplan-Meier** | Curvas de sobrevida com IC 95% e filtros dinâmicos |
+| **Log-Rank** | Comparação estatística entre grupos |
+| **Cox PH** | Hazard ratios univariados e multivariados |
+| **Correlações** | Pearson, Spearman, Kendall entre variáveis |
+| **Random Forest** | Ranking de importância de features |
+| **Risk Score** | Assinatura genética customizada de risco |
+| **TMB** | Carga mutacional tumoral |
+
+## 🔧 Configuração
+
+Copie `.env.example` para `.env` e ajuste:
+
+```bash
+# Trocar câncer (ex: Glioblastoma)
+TCGA_STUDY_ID=gbm_tcga_pan_can_atlas_2018
+
+# Dashboard
+DASH_PORT=8050
+DASH_DEBUG=True
+```
+
+## 📜 Licença
+
+Este projeto é de uso acadêmico. Dados TCGA são públicos e disponíveis via [cBioPortal](https://www.cbioportal.org/).
